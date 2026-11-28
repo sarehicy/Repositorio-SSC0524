@@ -1,5 +1,6 @@
 import unittest
 from tabelaHash import TabelaHashSondagemLinear
+from tabelaHash import MarcadorRemovido
 
 # Conjunto de testes automatizados desenvolvidos a partir
 # dos casos de teste documentados em "/TestesFuncionais.pdf"
@@ -84,7 +85,6 @@ class TesteProcurarPosicao(unittest.TestCase):
         self.tabelaHash = TabelaHashSondagemLinear(5)
         self.tabelaHash.inserir(4, "ola!")
 
-
     def test_chave_armazenada_sem_insercao_retorna_indice(self):
         pos = self.tabelaHash.funcao_hash(4)
         self.assertEqual(self.tabelaHash._procurar_posicao(4, False), pos)
@@ -153,6 +153,62 @@ class TesteInserir(unittest.TestCase):
         pos = (self.tabelaHash.funcao_hash(11) + 1) % self.tabelaHash.capacidade
         self.assertEqual(self.tabelaHash.tabela[pos], (11, "colisao!!"))
         self.assertEqual(self.tabelaHash.quantidade, 2)
+
+
+class TesteBuscar(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+        self.tabelaHash.inserir(5, "ola =)")
+        
+    def test_chave_armazenada_retorna_valor(self):
+        self.assertEqual(self.tabelaHash.buscar(5), "ola =)")
+
+    # def test_chave_removida_levanta_keyerror(self):
+    #     self.tabelaHash.remover(5)
+        
+    #     with self.assertRaises(KeyError):
+    #         self.tabelaHash.buscar(5)
+
+    def test_chave_nao_existe_levanta_keyerror(self):
+        with self.assertRaises(KeyError):
+            self.tabelaHash.buscar(6)
+
+class TesteRemover(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+        self.tabelaHash.inserir(5, "ola =)")
+
+    def test_chave_armazenada_marca_logicamente_removida(self):
+        self.tabelaHash.remover(5)
+
+        self.assertEqual(self.tabelaHash.tabela[5], "MarcadorRemovido")
+        self.assertEqual(self.tabelaHash.quantidade, 0)
+
+    def chave_removida_levanta_assertionerror(self):
+        self.tabelaHash.remover(5)
+        self.assertEqual(self.tabelaHash.quantidade, 0)
+
+        with self.assertRaises(AssertionError):
+            self.tabelaHash.remover(5)
+
+    def test_chave_nao_existe_levanta_keyerror(self):
+        with self.assertRaises(KeyError):
+            self.tabelaHash.remover(6)
+
+class TesteContem(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+        self.tabelaHash.inserir("chave", "opa!")
+
+    def test_chave_armazenada_retorna_true(self):
+        self.assertEqual(self.tabelaHash.contem("chave"), True)
+
+    def test_chave_removida_retorna_false(self):
+        self.tabelaHash.remover("chave")
+        self.assertEqual(self.tabelaHash.contem("chave"), False)
+
+    def test_chave_nao_existe_retorna_false(self):
+        self.assertEqual(self.tabelaHash.contem("nao"), False)
 
     
 if __name__ == '__main__':
