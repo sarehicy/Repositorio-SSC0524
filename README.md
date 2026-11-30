@@ -37,18 +37,44 @@ Componente que executa os casos de teste e comunica os resultados ao usuário.
 
 Unittest: biblioteca padrão do python utilizada para produzir e executar testes automatizados.
 ```
-    import unittest
+import unittest
 
-    class TestCalculatorSum(unittest.Testcase):
-        def test_positive_sum(self):
-            assertEqual(add(1,2), 3)
+class TestCalculatorSum(unittest.Testcase):
+    def test_positive_sum(self):
+        assertEqual(add(1,2), 3)
 
-        def test_negative_sum(self)
-            pass
+    def test_negative_sum(self)
+        pass
 
-    class TestCalculatorSub(unittest.Testcase):
-        def test_positive_sub(self):
-            assertEqual(sub(5,3) 2)
+class TestCalculatorSub(unittest.Testcase):
+    def test_positive_sub(self):
+        assertEqual(sub(5,3) 2)
 
+if __name__ == '__main__':
+    unittest.main()
+    
 ```
- 
+ ## Teste estrutural 
+Objetivo: garantir que toda a lógica do programa tenha sido exercitada e verificada, realizando a ***cobertura** de instruções e desvios*. Trata-se de um teste caixa-branca, ou seja, é necessário conhecimento sobre o código para realizá-lo. <br>
+- Pode ser uma ótima ferramenta para lidar com o **paradoxo do pesticida**, que descreve o cenário em que um conjunto de testes tornam-se obsoletos diante da evolução do sistema por nunca serem revisados e atualizados.
+
+### Coverage.py
+Ferramenta que avalia métricas de cobertura de códigos em python. <br>
+Por padrão, avalia a cobertura das instruções (statements) do código. Mas é possível incluir a cobertura de desvios usando `--branch`.<br>
+
+- Como executar um programa com coverage.py:
+```
+#ao invés de
+python3 -m unittest test_tabelaHash.py
+
+#utilize
+python3 -m coverage run -m unittest test_tabelaHash.py
+```
+
+- Como visualizar os resultados:
+```
+python3 -m coverage report
+
+#para mais detalhes
+python3 -m coverage html
+```
