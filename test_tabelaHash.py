@@ -210,6 +210,40 @@ class TesteContem(unittest.TestCase):
     def test_chave_nao_existe_retorna_false(self):
         self.assertEqual(self.tabelaHash.contem("nao"), False)
 
+class TesteContemValor(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+        self.tabelaHash.inserir("oi", "achou!")
+
+    def test_valor_armazenado_retorna_true(self):
+        self.assertEqual(self.tabelaHash.contem_valor("achou!"), True)
+
+    def test_valor_repetido_retorna_true(self):
+        self.tabelaHash.inserir("dois", "achou!")
+        self.assertEqual(self.tabelaHash.contem_valor("achou!"), True)
+
+    def test_valor_nao_existe_retorna_false(self):
+        self.assertEqual(self.tabelaHash.contem_valor("nao existo!"), False)
+
+class TesteChaves(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+
+    def test_tabela_ocupada_retorna_chaves(self):
+        self.tabelaHash.inserir(2, "valor")
+        self.tabelaHash.inserir(3, "valor")
+        self.tabelaHash.inserir(5.6, "valor")
+        self.tabelaHash.inserir("um", "valor")
+    
+        self.assertIn(2, self.tabelaHash.chaves())
+        self.assertIn(3, self.tabelaHash.chaves())
+        self.assertIn(5.6, self.tabelaHash.chaves())
+        self.assertIn("um", self.tabelaHash.chaves())
+
+        #self.assertListEqual(self.tabelaHash.chaves, [2, 3, 5.6, "um"])
+
+    def test_tabela_vazia_retorna_lista_vazia(self):
+        self.assertListEqual(self.tabelaHash.chaves(), [])
     
 if __name__ == '__main__':
     unittest.main()
