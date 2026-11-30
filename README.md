@@ -1,6 +1,19 @@
 # Repositorio-SSC0524
 Repositório para anotações e algoritmos desenvolvidos para a disciplina de Verificação, Validação e Teste de Software do curso de Sistemas de Informação da USP.
 
+## TDD| Desenvolvimento Orientado a Testes
+Trata-se de uma abordagem de desenvolvimento de software na qual os testes são desenvolvidos antes das funções testadas, as quais são implementadas com base nos testes. O desenvolvimento do software ocorre de maneira incremental a partir do refinamento dos testes e do código.
+
+### Ciclo (Red -> Green -> Refactor)
+- **Red** <br>
+Escreve-se um teste para uma funcionalidade ainda não implementada (portanto, ele falha).
+
+- **Green** <br>
+Implementa-se um código mínimo que faça o teste passar.
+
+- **Refactor** <br>
+Otimiza e aprimora-se o código existente, lembrando-se sempre de garantir que o teste continue passando.
+
 ## Programação por contrato
 Paradigma de desenvolvimento de software que defende que todo módulo (classe, função) deve estabelecer um contrato com o restante do sistema. Este contrato deve declarar as **pré-condições**, **pós-condições** e **invariantes** que devem ser respeitadas durante a execução daquele módulo.
 
@@ -56,6 +69,7 @@ if __name__ == '__main__':
 ```
  ## Teste estrutural 
 Objetivo: garantir que toda a lógica do programa tenha sido exercitada e verificada, realizando a ***cobertura** de instruções e desvios*. Trata-se de um teste caixa-branca, ou seja, é necessário conhecimento sobre o código para realizá-lo. <br>
+
 - Pode ser uma ótima ferramenta para lidar com o **paradoxo do pesticida**, que descreve o cenário em que um conjunto de testes tornam-se obsoletos diante da evolução do sistema por nunca serem revisados e atualizados.
 
 ### Coverage.py
@@ -78,3 +92,20 @@ python3 -m coverage report
 #para mais detalhes
 python3 -m coverage html
 ```
+
+### MC/DC | Cobertura de condição/decisão modificada
+Trata-se de uma *métrica de cobertura de código* utilizada especialmente em cenários onde é necessário testar muitas combinações diferentes de condições, o que tornaria o processo inviável. Seu objetivo é levar à otimização, e consequentemente à redução, dos casos de teste.
+
+**Cenário: decisão baseada em múltiplas condições**
+```
+if A && B && C && D:
+  return E
+```
+**Solução:**
+- Identificar condições que contribuem individualmente para com o resultado
+- Escrever os testes com base nos pares de independência, descartando testes que levariam a cenários já cobertos por outros testes.
+
+## Teste de mutação
+Objetivo: calcular a eficiência de um conjunto de testes, identificando testes fracos ou insuficientes.
+Consiste em introduzir alterações no código de produção e executar os casos de teste sobre o código modificado (mutante). As alterações são inseridas de forma arbitrária, portanto devem ser vistas como bugs. Dessa forma se o mutante passar nos casos de teste, consideramos que os testes não são bons o suficiente.
+
