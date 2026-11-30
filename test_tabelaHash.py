@@ -234,17 +234,103 @@ class TesteChaves(unittest.TestCase):
         self.tabelaHash.inserir(3, "valor")
         self.tabelaHash.inserir(5.6, "valor")
         self.tabelaHash.inserir("um", "valor")
-    
-        self.assertIn(2, self.tabelaHash.chaves())
-        self.assertIn(3, self.tabelaHash.chaves())
-        self.assertIn(5.6, self.tabelaHash.chaves())
-        self.assertIn("um", self.tabelaHash.chaves())
 
-        #self.assertListEqual(self.tabelaHash.chaves, [2, 3, 5.6, "um"])
+        self.assertCountEqual(self.tabelaHash.chaves(), [2, 3, 5.6, "um"])
 
     def test_tabela_vazia_retorna_lista_vazia(self):
         self.assertListEqual(self.tabelaHash.chaves(), [])
-    
+
+class TesteValores(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+
+    def test_tabela_ocupada_retorna_valores(self):
+        self.tabelaHash.inserir(1, "ola!")
+        self.tabelaHash.inserir(0, True)
+        self.tabelaHash.inserir(3, 920)
+        self.tabelaHash.inserir(9, 7.56)
+
+        self.assertCountEqual(self.tabelaHash.valores(), ["ola!", True, 920, 7.56])
+
+    def test_tabela_vazia_retorna_lista_vazia(self):
+        self.assertListEqual(self.tabelaHash.valores(), [])
+
+class TesteItens(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+
+    def test_tabela_ocupada_retorna_itens(self):
+        self.tabelaHash.inserir(1, "ola!")
+        self.tabelaHash.inserir(0.8, True)
+        self.tabelaHash.inserir("sabado", 920)
+        self.tabelaHash.inserir(9, 7.56)
+
+        self.assertCountEqual(self.tabelaHash.itens(), [(1, "ola!"), (0.8, True), ("sabado", 920), (9, 7.56)])
+
+    def test_tabela_vazia_retorna_lista_vazia(self):
+        self.assertListEqual(self.tabelaHash.itens(), [])
+
+class TesteLen(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear()
+
+    def test_tabela_ocupada_retorna_qtd(self):
+        self.tabelaHash.inserir(1, "ola!")
+        self.tabelaHash.inserir(0.8, True)
+        self.tabelaHash.inserir("sabado", 920)
+        self.tabelaHash.inserir(9, 7.56)
+
+        self.assertEqual(self.tabelaHash.__len__(), 4)
+
+    def test_tabela_vazia_retorna_zero(self):
+        self.assertEqual(self.tabelaHash.__len__(), 0)
+
+class TesteStr(unittest.TestCase):
+    def setUp(self):
+        self.tabelaHash = TabelaHashSondagemLinear(5)
+
+    def test_tabela_vazia_retorna_vazio_todas_posicoes(self):
+        self.assertEqual(
+            self.tabelaHash.__str__(),
+            "0: VAZIO\n" \
+            "1: VAZIO\n" \
+            "2: VAZIO\n" \
+            "3: VAZIO\n" \
+            "4: VAZIO"
+        )
+
+    def test_tabela_ocupada_retorna_chave_valor(self):
+        self.tabelaHash.inserir(1, "ola!")
+        self.tabelaHash.inserir(2, True)
+        self.tabelaHash.inserir(3, 920)
+        self.tabelaHash.inserir(9, 7.56)
+
+        self.assertEqual(
+            self.tabelaHash.__str__(),
+            "0: VAZIO\n" \
+            "1: 1 -> ola!\n" \
+            "2: 2 -> True\n" \
+            "3: 3 -> 920\n" \
+            "4: 9 -> 7.56"
+        )
+
+    def test_tabela_remocao_retorna_removido(self):
+        self.tabelaHash.inserir(1, "ola!")
+        self.tabelaHash.inserir(2, True)
+        self.tabelaHash.inserir(3, 920)
+        self.tabelaHash.inserir(9, 7.56)
+        self.tabelaHash.remover(3)
+        self.tabelaHash.remover(1)
+
+        self.assertEqual(
+            self.tabelaHash.__str__(),
+            "0: VAZIO\n" \
+            "1: REMOVIDO\n" \
+            "2: 2 -> True\n" \
+            "3: REMOVIDO\n" \
+            "4: 9 -> 7.56"
+        )
+
 if __name__ == '__main__':
     unittest.main()
 
